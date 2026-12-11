@@ -45,6 +45,15 @@
   [SHA-keyed review notes](requirements.md#review-and-deployment-evidence)
   preserve independent reproduction and findings.
 
+- Keep TypeScript 6.0.3 until typescript-eslint supports TypeScript 7.
+  The current typescript-eslint release declares support below 6.1.
+  Use the Node 24 type definitions for the pinned Node 24 runtime.
+  Pin patched transitive dependencies in the lockfile. The manifest overrides
+  Stryker's minimatch and typed-rest-client's qs because their requested
+  versions miss the patches. Check for compatible upstream pins on the next
+  dependency refresh. See [C18](requirements.md#instruction-catalog),
+  [the manifest](../package.json), and [the verification pipeline](../localPipeline.sh).
+
 ## Counterexamples
 
 - F03–F05: An identical authored paragraph can appear on either side of a generated rule, or an edit can replace a region spanning two rules. Toggle only the original contribution and check the surrounding characters.

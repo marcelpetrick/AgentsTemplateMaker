@@ -383,7 +383,7 @@ describe("workspace", () => {
     expect(libraries).toEqual([
       "@codemirror/commands 6.11.2 · MIT",
       "@codemirror/state 6.7.6 · MIT",
-      "@codemirror/view 6.44.0 · MIT",
+      "@codemirror/view 6.44.3 · MIT",
     ]);
     select("ui-language", "de");
     expect(about.querySelector("summary")!.textContent).toBe("Über");

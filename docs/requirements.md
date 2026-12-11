@@ -1,8 +1,8 @@
 # Requirements and verification
 
-The [vision](<../vision(20261125-195509).md>) defines the I, F, and C identifiers. M identifiers record later maintainer requests. The
+The [vision](<vision(20261125-195509).md>) defines the I, F, and C identifiers. M identifiers record later maintainer requests. The
 [decision record](decisions.md) explains the defaults and records counterexamples.
-The [implementation plan](../plan.md) follows the work from those decisions to
+The [implementation plan](plan.md) follows the work from those decisions to
 release verification.
 
 ## Maintainer inputs

@@ -25,10 +25,11 @@ C4Container
     }
     System_Ext(actions, "GitHub Actions", "Runs the full pipeline, keeps the tested build, deploys it, and smoke-checks the live site.")
     System_Ext(pages, "GitHub Pages", "Serves static assets.")
-    System_Ext(browser, "Browser export APIs", "Clipboard and file download.")
+    System_Ext(browser, "Browser APIs", "Local storage, clipboard and file download.")
     Rel(maintainer, site, "Changes controls and edits the draft")
     Rel(actions, pages, "Deploys the build CI tested on green main")
     Rel(pages, site, "Delivers the application over HTTPS")
+    Rel(site, browser, "Saves and restores the local workspace")
     Rel(site, browser, "Copies or downloads the current draft")
 ```
 
@@ -49,6 +50,7 @@ C4Component
         Component(catalog, "Catalog", "catalog.ts", "Rule IDs, bilingual paragraphs, help, and settings.")
         Component(draft, "Draft model", "draft.ts", "Tracks generated ranges and authored text through edits.")
         Component(editor, "Editor", "editor.ts, CodeMirror 6", "Holds the draft in state, marks authorship, and keeps undo history.")
+        Component(session, "Session storage", "session.ts", "Reads, validates and writes the local workspace.")
         Component(texts, "Interface texts", "strings.ts, messages.ts, stats.ts, about.ts", "Labels, status messages, word count, and About.")
         Component(export, "Export", "exportDraft.ts", "Copies or downloads the current draft.")
     }
@@ -60,6 +62,7 @@ C4Component
     Rel(workspace, draft, "Replaces rule paragraphs")
     Rel(workspace, editor, "Applies drafts and reads text")
     Rel(editor, draft, "Maps edits")
+    Rel(workspace, session, "Loads and saves the workspace")
     Rel(workspace, texts, "Renders labels and counts")
     Rel(workspace, export, "Exports the draft")
 ```
@@ -74,9 +77,9 @@ C4Component
   text survives later rule operations.
 - [Editor](../src/editor.ts) stores the draft model in a CodeMirror state field
   and derives authorship decorations. CodeMirror handles keyboard input,
-  selection, and undo for direct edits. History records the affected rule IDs
-  and relative offsets of generated text removed by a selection. Exact inverse
-  edits can restore those ranges while keeping form choices and authored copies.
+  selection, and undo for direct edits. History records the draft before and
+  after each edit. Undo restores those authorship ranges and repeats the
+  intervening form changes.
 - [Workspace controller](../src/app.ts) connects the form and editor. It stages
   a setting or output-language change that affects edited rules until the user
   confirms in the [confirmation dialog](../src/confirmDialog.ts).
@@ -88,6 +91,9 @@ C4Component
   the interface language while the draft has no authored text. Once the user
   edits, an interface language change leaves the editor text, output language,
   and selection in place.
+- [Session storage](../src/session.ts) validates the saved draft and workspace
+  choices and restores them across reloads. If storage is unavailable or the
+  saved session is unreadable, the application opens with its defaults.
 - [Interface strings](../src/strings.ts) and
   [status messages](../src/messages.ts) hold every visible English and German
   text. [Text statistics](../src/stats.ts) count words and user-perceived

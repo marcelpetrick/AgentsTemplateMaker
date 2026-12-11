@@ -81,8 +81,8 @@ Exceptions:
 - html-validate `doctype-style` and `void-style` are off because Prettier owns
   that formatting (`<!doctype html>`, `<meta />`).
 
-The 1% duplication limit allows small repeated test setup. The baseline is
-0.4%, and jscpd lists every clone it finds even when the run passes.
+The 1% duplication limit allows small repeated test setup. jscpd lists every
+clone it finds even when the run passes.
 
 ## Structure
 
@@ -172,7 +172,6 @@ it was redundant. A few equivalent mutants remain:
 
 Investigate a new survivor before raising or lowering the threshold.
 
-A full run takes about two minutes on a developer machine, so the pipeline runs
-it completely on every check. Stryker writes `reports/mutation/index.html`
+The pipeline runs the full configured scope on every check. Stryker writes `reports/mutation/index.html`
 and `reports/mutation/mutation.json`. Its standard score counts timeouts as
 detected mutations and excludes mutants it could not validly run.

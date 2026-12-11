@@ -34,5 +34,5 @@
 - [x] One product name, AgentsTemplateMaker, in code, interface, and documents.
 
 The [original handoff](<vision(20261125-195509).md>) defines the F and C requirement
-IDs. The [baseline](docs/decisions.md) records the decisions that resolve its open
+IDs. The [baseline](decisions.md) records the decisions that resolve its open
 choices and the counterexamples that guide implementation.

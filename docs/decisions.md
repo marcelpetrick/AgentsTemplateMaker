@@ -40,7 +40,7 @@
   [README](../README.md) uses linked workflow badges, identifies the license
   and toolchain, and shows a captured browser session.
 - The maintainer requested subagents, an implementation plan, and project
-  instructions. [plan.md](../plan.md) tracks delivery, [AGENTS.md](../AGENTS.md)
+  instructions. [plan.md](plan.md) tracks delivery, [AGENTS.md](../AGENTS.md)
   records working rules, and
   [SHA-keyed review notes](requirements.md#review-and-deployment-evidence)
   preserve independent reproduction and findings.
@@ -60,6 +60,11 @@
   See [M06 and M09](requirements.md#later-maintainer-requests),
   [the coverage configuration](../vite.config.ts), and
   [the badge generator](../scripts/qualityBadges.mjs).
+- Keep the implementation plan and original vision with the other design
+  documents under `docs/`. The [contributor instructions](../AGENTS.md) still
+  link to both from the repository root. Update the [session architecture](architecture.md)
+  and capture the README image from the released interface using the
+  [browser screenshot check](../e2e/screenshot.spec.ts).
 
 ## Counterexamples
 

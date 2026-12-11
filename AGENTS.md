@@ -1,6 +1,6 @@
 # Project instructions
 
-Read [plan.md](plan.md), the [vision](<vision(20261125-195509).md>), and
+Read [plan.md](docs/plan.md), the [vision](<docs/vision(20261125-195509).md>), and
 [docs/decisions.md](docs/decisions.md) before changing product behavior.
 Record new decisions, their reasons, and links to requirements and checks in
 version-controlled Markdown under `docs/`.

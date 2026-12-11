@@ -14,7 +14,7 @@
 
 Compose an `AGENTS.md` for your repository. Choose project rules, edit the
 generated Markdown directly, and copy or download the draft with your own
-instructions intact. The draft lives in your open browser tab.
+instructions intact. The browser saves your draft on this device.
 
 **[Open AgentsTemplateMaker on GitHub Pages](https://marcelpetrick.github.io/AgentsTemplateMaker/)**
 
@@ -122,7 +122,7 @@ The hosted build includes the full project license and the bundled dependency
 notices. [GPLv3](https://marcelpetrick.github.io/AgentsTemplateMaker/LICENSE.txt)
 · [Dependency licenses](https://marcelpetrick.github.io/AgentsTemplateMaker/dependency-licenses.md)
 
-Follow [the plan](plan.md), [the recorded decisions](docs/decisions.md), and
+Follow [the plan](docs/plan.md), [the recorded decisions](docs/decisions.md), and
 [the requirements and checks](docs/requirements.md) to review a change.
 See the [C4 architecture views](docs/architecture.md) for the application
 boundaries, and [AGENTS.md](AGENTS.md) for contributor rules.

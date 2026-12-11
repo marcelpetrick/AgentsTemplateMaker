@@ -6,7 +6,9 @@
 [![License GPL v3 or later](https://img.shields.io/badge/license-GPLv3%20or%20later-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
-[![Coverage gate](https://img.shields.io/badge/line%20coverage%20gate-95%25-26704d)](#local-development)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAgentsTemplateMaker%2Fquality%2Flines.json)](https://github.com/marcelpetrick/AgentsTemplateMaker/actions/workflows/ci.yml?query=branch%3Amain)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAgentsTemplateMaker%2Fquality%2Fbranches.json)](https://github.com/marcelpetrick/AgentsTemplateMaker/actions/workflows/ci.yml?query=branch%3Amain)
+[![Mutation score](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FAgentsTemplateMaker%2Fquality%2Fmutation.json)](https://github.com/marcelpetrick/AgentsTemplateMaker/actions/workflows/ci.yml?query=branch%3Amain)
 [![Playwright](https://img.shields.io/badge/tested_with-Playwright-2ead33)](#local-development)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch-6241c2)](#using-agentstemplatemaker)
 
@@ -77,10 +79,10 @@ Open the URL printed by Vite. A production build goes to `dist/`. Use
 The pipeline installs locked dependencies and pinned Playwright browsers, checks
 formatting, lint, CSS, HTML, unused code, duplication, Mermaid diagrams, shell
 syntax, and types, runs unit and browser integration
-tests with a 95% project-wide executable-line coverage gate, runs mutation
-testing with an 85% score gate, builds the static
-site, and runs end-to-end tests against the built Pages subpath in Chromium,
-Firefox, and WebKit. On a fresh Ubuntu machine, use
+tests with project-wide gates of 99% for executable lines and branches, and
+runs mutation testing with a 95% score gate. It builds the static site, tests
+the Pages subpath in Chromium, Firefox, and WebKit, and writes the measured
+badge values into the build. On a fresh Ubuntu machine, use
 `PLAYWRIGHT_INSTALL_SYSTEM_DEPS=1 ./localPipeline.sh` to install Playwright's
 OS packages as well. That step may require `sudo`. Other Linux distributions
 need compatible Playwright browser libraries.

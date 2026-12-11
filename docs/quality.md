@@ -106,6 +106,14 @@ modules with one responsibility each:
 became named steps such as `applyInsertion`, `applyReplacement`, and
 `resolveRange`, which share one `Edit` record instead of five parameters.
 
+## Coverage and badges
+
+`npm run coverage` measures executable lines and branches across `src/**/*.ts`
+and fails below 99% for either measure. The results are in
+`coverage/index.html` and `coverage/coverage-summary.json`. The pipeline uses
+that summary and Stryker's JSON report to publish three badge values with
+the verified Pages build. The badges link to CI, where the full checks appear.
+
 ## Mutation testing
 
 `npm run mutation` runs [StrykerJS](https://stryker-mutator.io/) with the Vitest
@@ -150,8 +158,8 @@ and form toggles. Sequences with a difference became focused tests in
 `test/draft.test.ts`. Code that no sequence could tell apart was removed when
 it was redundant. A few equivalent mutants remain:
 
-- `?? ""` after `split`, which always returns an element. An inline
-  `Stryker disable` comment states this for each one.
+- The empty fallback after looking up the last piece of a split.
+  `split` always returns at least one piece.
 - Comparisons that cannot differ for reachable drafts, such as `>` against
   `>=` on a catalog index of a rule that is not in the draft.
 - The initial array of `changeList`, whose extra entry every caller ignores.
@@ -165,4 +173,6 @@ it was redundant. A few equivalent mutants remain:
 Investigate a new survivor before raising or lowering the threshold.
 
 A full run takes about two minutes on a developer machine, so the pipeline runs
-it completely on every check. Stryker writes `reports/mutation/index.html`.
+it completely on every check. Stryker writes `reports/mutation/index.html`
+and `reports/mutation/mutation.json`. Its standard score counts timeouts as
+detected mutations and excludes mutants it could not validly run.

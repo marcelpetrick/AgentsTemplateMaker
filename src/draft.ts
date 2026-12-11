@@ -115,8 +115,7 @@ function mapSeparators(draft: Draft, changes: ChangeSet): Span[] {
 
 function boundaryInsertion(insert: string, atStart: boolean): string {
   const paragraphs = insert.split(paragraphBoundary);
-  // Stryker disable next-line StringLiteral: split always returns an element.
-  const attached = (atStart ? paragraphs.at(-1) : paragraphs[0]) ?? "";
+  const attached = paragraphs[atStart ? paragraphs.length - 1 : 0];
   // Let Enter start a new paragraph without claiming the line break for the rule.
   return attached.includes("\n") && !attached.trim() ? "" : attached;
 }

@@ -17,7 +17,7 @@ import {
   type RuleControl,
 } from "./ruleControls";
 import { loadSession, saveSession } from "./session";
-import { isInvalidSetting } from "./settingControls";
+import { isInvalidSetting, type SettingControl } from "./settingControls";
 import { countText } from "./stats";
 import { strings } from "./strings";
 import { version } from "./version";
@@ -284,9 +284,11 @@ class Workspace {
     checkbox.addEventListener("change", () => {
       this.toggleRule(rule, checkbox.checked);
     });
-    setting?.choices.addEventListener("change", () => {
-      this.changeSetting(control);
-    });
+    if (setting) {
+      setting.choices.addEventListener("change", () => {
+        this.changeSetting(rule, setting);
+      });
+    }
   }
 
   private toggleRule(rule: Rule, checked: boolean) {
@@ -299,8 +301,7 @@ class Workspace {
     this.setMessage(kept ? { kept: rule } : undefined);
   }
 
-  private changeSetting({ rule, setting }: RuleControl) {
-    if (!setting) return;
+  private changeSetting(rule: Rule, setting: SettingControl) {
     const previous = this.value(rule);
     const value = setting.choices.value;
     setting.choices.value = previous;

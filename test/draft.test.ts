@@ -581,6 +581,15 @@ describe("edits near rule boundaries after an earlier edit", () => {
       edited: true,
     });
   });
+
+  it("applies an undo as a text edit when its draft snapshot is unavailable", () => {
+    const draft = three();
+    const changes = ChangeSet.of({ from: 6, insert: "x" }, draft.text.length);
+    const step = historyStep(draft, changes);
+    const restored = step.undo(structuredClone(step.edited));
+    expect(restored.text).toBe(draft.text);
+    expect(chunks(restored)).toEqual(["Aa b."]);
+  });
 });
 
 /**

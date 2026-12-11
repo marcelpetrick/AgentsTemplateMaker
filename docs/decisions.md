@@ -53,6 +53,13 @@
   versions miss the patches. Check for compatible upstream pins on the next
   dependency refresh. See [C18](requirements.md#instruction-catalog),
   [the manifest](../package.json), and [the verification pipeline](../localPipeline.sh).
+- Require 99% line and branch coverage for first-party TypeScript and publish
+  the measured coverage and mutation scores with the verified Pages build.
+  The new tests exercise tooltip interactions, old sessions, invalid
+  controls, and undo when a snapshot is unavailable.
+  See [M06 and M09](requirements.md#later-maintainer-requests),
+  [the coverage configuration](../vite.config.ts), and
+  [the badge generator](../scripts/qualityBadges.mjs).
 
 ## Counterexamples
 

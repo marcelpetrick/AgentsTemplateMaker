@@ -126,6 +126,12 @@ describe("instruction catalog", () => {
     );
   });
 
+  it("uses the current default for a saved choice the catalog no longer offers", () => {
+    expect(paragraph("delegation", "de", "retired-choice")).toBe(
+      paragraph("delegation", "de", "prohibited"),
+    );
+  });
+
   it("defines limits on models and advisors while leaving conflict decisions to people", () => {
     expect(paragraph("model-choice", "en")).toMatch(/low-risk.*stronger model/);
     expect(paragraph("advisor", "en")).toMatch(

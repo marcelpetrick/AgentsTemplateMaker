@@ -6,6 +6,8 @@ import { EditorView } from "@codemirror/view";
 import shell from "../index.html?raw";
 import { mount } from "../src/app";
 import { rules, type Language, type Rule } from "../src/catalog";
+import { createDraft } from "../src/draft";
+import { saveSession } from "../src/session";
 import { ruleValues } from "./ruleValues";
 import { strings } from "../src/strings";
 import { version } from "../src/version";
@@ -179,6 +181,42 @@ describe("workspace", () => {
     element("rules").click();
     expect(help.hidden).toBe(true);
     trigger.dispatchEvent(new FocusEvent("blur"));
+  });
+
+  it("keeps focused and pinned help open until another rule takes over", () => {
+    const trigger = element("help-delegation");
+    const help = element("tooltip-delegation");
+    const row = trigger.closest(".rule")!;
+    row.closest("details")!.open = true;
+    trigger.dispatchEvent(
+      new PointerEvent("pointerenter", { pointerType: "touch" }),
+    );
+    expect(help.hidden).toBe(true);
+    trigger.focus();
+    row.dispatchEvent(new PointerEvent("pointerleave"));
+    trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+    expect(help.hidden).toBe(false);
+    trigger.click();
+    trigger.blur();
+    row.dispatchEvent(new PointerEvent("pointerleave"));
+    expect(help.hidden).toBe(false);
+    element("help-model-choice").focus();
+    expect(help.hidden).toBe(true);
+    expect(element("tooltip-model-choice").hidden).toBe(false);
+  });
+
+  it("keeps the existing setting when the browser cancels confirmation", () => {
+    edit(paragraph("commit-limit", "300"), " custom ");
+    const before = draft();
+    select("setting-commit-limit", "600");
+    const dialog = element<HTMLDialogElement>("confirm-change");
+    expect(dialog.open).toBe(true);
+    dialog.requestClose();
+    expect(dialog.open).toBe(false);
+    expect(element<HTMLSelectElement>("setting-commit-limit").value).toBe(
+      "300",
+    );
+    expect(draft()).toBe(before);
   });
 
   it("updates unedited settings and preserves exact edited text on uncheck", () => {
@@ -394,12 +432,14 @@ describe("workspace", () => {
 
   it("selects all rules at once and clears them while keeping edited text", () => {
     edit(paragraph("credentials"), " eigene ");
+    edit(paragraph("commits"), " custom ");
     element("select-all").click();
     for (const entry of rules) {
       expect(element<HTMLInputElement>(`rule-${entry.id}`).checked).toBe(true);
     }
     expect(draft()).toContain(paragraph("delegation", "prohibited"));
     expect(draft()).toContain(" eigene ");
+    expect(draft()).toContain(" custom ");
     element("select-none").click();
     for (const entry of rules) {
       expect(element<HTMLInputElement>(`rule-${entry.id}`).checked).toBe(false);
@@ -407,7 +447,7 @@ describe("workspace", () => {
     expect(draft()).toContain(" eigene ");
     expect(draft()).not.toContain(paragraph("commits"));
     expect(element("status").textContent).toBe(
-      "Kept your edited text for 1 rule as custom text.",
+      "Kept your edited text for 2 rules as custom text.",
     );
     element("select-none").click();
     expect(element("status").textContent).toBe("");
@@ -568,5 +608,18 @@ describe("workspace", () => {
     select("document-language", "de");
     element("apply-change").click();
     expect(draft()).not.toContain("AgentsTemplateMaker");
+  });
+
+  it("translates a legacy draft that predates the generated footer", () => {
+    saveSession({
+      uiLanguage: "en",
+      outputLanguage: "en",
+      selected: [],
+      settings: {},
+      draft: createDraft("# Project instructions", []),
+    });
+    reload();
+    select("document-language", "de");
+    expect(draft()).toBe("# Projektanweisungen");
   });
 });

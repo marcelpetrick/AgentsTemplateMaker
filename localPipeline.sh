@@ -26,3 +26,4 @@ npm run coverage
 npm run mutation
 npm run build
 npm run test:e2e
+npm run badges
